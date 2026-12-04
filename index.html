@@ -101,6 +101,8 @@
   }
   button.sortear:hover:not(:disabled) { transform: scale(1.04); filter: brightness(1.15); }
   button.sortear:disabled { opacity: .45; cursor: default; }
+  .bloqueo { text-align: center; color: var(--tenue); margin: 12px 0 0; font-size: 15px; }
+  .bloqueo b { color: var(--texto); }
   .error { color: #fb7185; text-align: center; min-height: 1.3em; margin: 10px 0 0; }
 
   /* ruleta */
@@ -241,6 +243,7 @@
       <label>5.ª<input inputmode="numeric" maxlength="4" placeholder="0000"></label>
     </div>
     <div class="acciones"><button class="sortear" id="botonSortear" disabled>SORTEAR</button></div>
+    <p class="bloqueo" id="bloqueo" hidden>Se habilita el <b>sábado 19/12 a las 12:00</b>, al cerrar la participación.</p>
     <p class="error" id="error"></p>
   </section>
 
@@ -340,7 +343,7 @@ async function usarLista(bytes, nombreArchivo, oficial) {
   try { ({ filas, total } = parsearCSV(new TextDecoder().decode(bytes))); }
   catch (e) { $("error").textContent = e.message; return; }
   $("avisoPrueba").hidden = false;
-  participantes = filas; totalChances = total;
+  participantes = filas; totalChances = total; listaOficial = oficial;
   $("nChances").textContent = total;
   const huella = await sha256hex(bytes);
   $("hashLista").textContent = huella;
@@ -408,9 +411,20 @@ entradas.forEach((inp, i) => inp.addEventListener("paste", (e) => {
   nums.slice(0, entradas.length - i).forEach((n, k) => (entradas[i + k].value = n));
   revisarBoton();
 }));
+// Con la lista oficial, la semilla y el botón se habilitan recién al cerrar la participación.
+const HABILITA = new Date("2026-12-19T12:00:00-03:00");
+const SIEMPRE_HABILITADO = true;
+let listaOficial = false;
+const bloqueado = () => !SIEMPRE_HABILITADO && listaOficial && Date.now() < HABILITA.getTime();
+
 function revisarBoton() {
-  $("botonSortear").disabled = !(totalChances > 0 && entradas.every((e) => e.value.length > 0));
+  const b = bloqueado();
+  $("bloqueo").hidden = !b;
+  entradas.forEach((e) => (e.disabled = b));
+  $("ronda").disabled = b;
+  $("botonSortear").disabled = b || !(totalChances > 0 && entradas.every((e) => e.value.length > 0));
 }
+setInterval(revisarBoton, 30000);
 
 async function calcularGanador() {
   const semilla = entradas.map((e) => e.value.padStart(4, "0")).join("-");
@@ -509,6 +523,7 @@ function pasoFiesta() {
 
 // ===== Botón =====
 $("botonSortear").addEventListener("click", async () => {
+  if (bloqueado()) return;
   $("error").textContent = "";
   const r = await calcularGanador();
   $("botonSortear").disabled = true;
