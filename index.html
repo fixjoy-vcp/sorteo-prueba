@@ -71,7 +71,7 @@
   .panel h2 { font: 700 15px Orbitron, sans-serif; letter-spacing: .12em; color: var(--violeta2); margin: 0 0 14px; }
   .nota-lista { color: var(--tenue); font-size: 14px; margin: -4px 0 14px; }
   .nota-lista b { color: var(--texto); }
-  .datos { display: flex; justify-content: center; }
+  .datos { display: flex; justify-content: center; margin: 22px 0; }
   .dato { background: rgba(255,255,255,.03); border: 1px solid var(--borde); border-radius: 14px; padding: 14px 40px;
           text-align: center; min-width: 240px; }
   .dato small { display: block; color: var(--tenue); font-size: 13px; text-transform: uppercase; letter-spacing: .12em; }
@@ -212,17 +212,13 @@
     </div>
   </div>
 
-  <section class="panel">
-    <h2>LISTA DE PARTICIPANTES</h2>
-    <p class="nota-lista">La lista se actualiza a medida que cargamos las participaciones, así que puede que la tuya no aparezca al instante. Va a figurar dentro de las <b>24 horas</b>.</p>
-    <div class="datos">
-      <div class="dato"><small>Chances en juego</small><span id="nChances">—</span></div>
-    </div>
-    <div class="cargar" id="cargarManual" hidden>
-      No se pudo leer la lista automáticamente. Elegila a mano:
-      <input type="file" id="archivoLista" accept=".csv,text/csv">
-    </div>
-  </section>
+  <div class="datos">
+    <div class="dato"><small>Chances en juego</small><span id="nChances">—</span></div>
+  </div>
+  <div class="cargar" id="cargarManual" hidden>
+    No se pudo leer la lista automáticamente. Elegila a mano:
+    <input type="file" id="archivoLista" accept=".csv,text/csv">
+  </div>
 
   <section class="panel">
     <h2>SEMILLA · QUINIELA DE CÓRDOBA · NOCTURNO DEL SÁBADO 19/12/2026</h2>
