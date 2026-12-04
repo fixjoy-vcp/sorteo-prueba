@@ -306,26 +306,38 @@ async function sha256hex(datos) {
   return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+// La lista tiene un renglón por tramo de números de chance. Cada número tiene un dueño fijo:
+// las chances que se suman después reciben números al final, sin mover las de nadie.
 function parsearCSV(texto) {
   const lineas = texto.replace(/\r/g, "").split("\n").filter((l) => l.trim());
   const cab = (lineas.shift() || "").split(",").map((c) => c.trim());
-  if (cab.join(",") !== "participante,nombre,telefono,chances") throw new Error("La lista no tiene el formato esperado.");
-  const vistos = new Set();
-  const filas = lineas.map((l, i) => {
+  if (cab.join(",") !== "desde,hasta,participante,nombre,telefono") throw new Error("La lista no tiene el formato esperado.");
+  const tramos = lineas.map((l, i) => {
     const v = l.split(",");
     const o = {}; cab.forEach((c, j) => (o[c] = (v[j] || "").trim()));
-    const f = { participante: Number(o.participante), nombre: o.nombre, telefono: o.telefono, chances: Number(o.chances) };
-    if (!Number.isInteger(f.participante) || f.participante < 1 || !Number.isInteger(f.chances) || f.chances < 1)
+    const t = { desde: Number(o.desde), hasta: Number(o.hasta), participante: Number(o.participante), nombre: o.nombre, telefono: o.telefono };
+    if (![t.desde, t.hasta, t.participante].every((n) => Number.isInteger(n) && n >= 1) || t.hasta < t.desde)
       throw new Error(`Fila ${i + 2} de la lista con datos inválidos.`);
-    if (vistos.has(f.participante)) throw new Error(`Participante #${f.participante} repetido en la lista.`);
-    vistos.add(f.participante);
-    return f;
-  });
-  filas.sort((a, b) => a.participante - b.participante);
-  let desde = 1;
-  for (const f of filas) { f.desde = desde; f.hasta = desde + f.chances - 1; desde += f.chances; }
-  return { filas, total: desde - 1 };
+    return t;
+  }).sort((a, b) => a.desde - b.desde);
+  let esperado = 1;
+  for (const t of tramos) {
+    if (t.desde !== esperado) throw new Error("La lista tiene números de chance salteados o repetidos.");
+    esperado = t.hasta + 1;
+  }
+  const porPersona = new Map();
+  for (const t of tramos) {
+    if (!porPersona.has(t.participante))
+      porPersona.set(t.participante, { participante: t.participante, nombre: t.nombre, telefono: t.telefono, chances: 0, tramos: [] });
+    const p = porPersona.get(t.participante);
+    p.chances += t.hasta - t.desde + 1; p.tramos.push(t);
+  }
+  const filas = [...porPersona.values()].sort((a, b) => a.participante - b.participante);
+  return { filas, total: esperado - 1 };
 }
+
+const textoTramos = (p) => p.tramos.map((t) => (t.desde === t.hasta ? t.desde : `${t.desde} a ${t.hasta}`)).join(", ");
+const duenoDe = (c) => participantes.find((p) => p.tramos.some((t) => t.desde <= c && c <= t.hasta));
 
 async function usarLista(bytes, nombreArchivo, oficial) {
   let filas, total;
@@ -339,7 +351,7 @@ async function usarLista(bytes, nombreArchivo, oficial) {
   verificarHuella(huella, oficial);
   $("tabla").innerHTML = filas.map((f) =>
     `<tr data-p="${f.participante}"><td>#${f.participante}</td><td>${esc(f.nombre)}</td><td>${esc(f.telefono)}</td>` +
-    `<td>${f.chances}</td><td>${f.desde === f.hasta ? f.desde : f.desde + " a " + f.hasta}</td></tr>`).join("");
+    `<td>${f.chances}</td><td>${textoTramos(f)}</td></tr>`).join("");
   revisarBoton();
 }
 
@@ -408,7 +420,7 @@ async function calcularGanador() {
   const semilla = entradas.map((e) => e.value.padStart(4, "0")).join("-");
   const huella = await sha256hex(semilla);
   const chance = Number(BigInt("0x" + huella) % BigInt(totalChances)) + 1;
-  const ganador = participantes.find((p) => p.desde <= chance && chance <= p.hasta);
+  const ganador = duenoDe(chance);
   return { semilla, huella, chance, ganador };
 }
 
@@ -419,7 +431,7 @@ function itemHTML(p, chance) {
 }
 function chanceAlAzar() { // solo decorativo: lo que pasa por la ruleta antes de frenar
   const c = 1 + Math.floor(Math.random() * totalChances);
-  return { c, p: participantes.find((p) => p.desde <= c && c <= p.hasta) };
+  return { c, p: duenoDe(c) };
 }
 
 let audio;
@@ -515,7 +527,7 @@ $("botonSortear").addEventListener("click", async () => {
   $("calculo").innerHTML =
     `Semilla: <b>${r.semilla}</b><br>SHA-256: <b>${r.huella}</b><br>` +
     `Chance ganadora = SHA-256 % ${totalChances} + 1 = <b>${r.chance}</b><br>` +
-    `Ganador: <b>participante #${r.ganador.participante}</b> (chances ${r.ganador.desde} a ${r.ganador.hasta})` +
+    `Ganador: <b>participante #${r.ganador.participante}</b> (números de chance ${textoTramos(r.ganador)})` +
     ($("ronda").value !== "1" ? `<br>Ronda <b>${$("ronda").value}</b> (nuevo sorteo según el punto 9 de las bases)` : "");
   document.querySelectorAll("#tabla tr").forEach((tr) => tr.classList.toggle("gana", +tr.dataset.p === r.ganador.participante));
   $("gNum").textContent = `PARTICIPANTE #${r.ganador.participante} · CHANCE ${r.chance}`;

@@ -15,16 +15,17 @@ LISTA = Path(__file__).resolve().parent / "participantes.csv"
 
 
 def leer_lista(ruta):
+    """Un renglón por tramo de números de chance. Cada número tiene un dueño fijo."""
     with ruta.open(newline="", encoding="utf-8") as f:
-        filas = [{"participante": int(r["participante"]), "nombre": r["nombre"],
-                  "telefono": r["telefono"], "chances": int(r["chances"])} for r in csv.DictReader(f)]
-    # Las chances se reparten en orden de número de participante.
-    filas.sort(key=lambda r: r["participante"])
-    desde = 1
-    for r in filas:
-        r["desde"], r["hasta"] = desde, desde + r["chances"] - 1
-        desde += r["chances"]
-    return filas, desde - 1
+        tramos = [{"desde": int(r["desde"]), "hasta": int(r["hasta"]), "participante": int(r["participante"]),
+                   "nombre": r["nombre"], "telefono": r["telefono"]} for r in csv.DictReader(f)]
+    tramos.sort(key=lambda t: t["desde"])
+    esperado = 1
+    for t in tramos:
+        if t["desde"] != esperado or t["hasta"] < t["desde"]:
+            sys.exit("La lista tiene números de chance salteados o repetidos.")
+        esperado = t["hasta"] + 1
+    return tramos, esperado - 1
 
 
 def main():
@@ -46,7 +47,7 @@ def main():
     print(f"Chances totales:     {total}")
     print(f"Chance ganadora:     {chance}   (SHA-256 % {total} + 1)")
     print(f"GANADOR: participante #{ganador['participante']}  {ganador['nombre']}  {ganador['telefono']}"
-          f"  (chances {ganador['desde']} a {ganador['hasta']})")
+          f"  (tramo de chances {ganador['desde']} a {ganador['hasta']})")
 
 
 if __name__ == "__main__":
