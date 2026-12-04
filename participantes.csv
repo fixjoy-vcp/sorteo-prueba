@@ -1,6 +1,6 @@
-participante,nombre,telefono,chances
-1,pep*** p***,***111,2
-2,ism*** i***,***789,6
-3,pio*** p***,***999,6
-4,pop*** p***,***412,1
-5,12*** 1***,***888,1
+desde,hasta,participante,nombre
+1,2,1,pep*** p***
+3,8,2,ism*** i***
+9,14,3,pio*** p***
+15,15,4,pop*** p***
+16,16,5,12*** 1***
