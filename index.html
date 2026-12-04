@@ -113,12 +113,11 @@
            border: 2px solid var(--celeste); border-radius: 14px; z-index: 2; pointer-events: none;
            box-shadow: 0 0 22px rgba(34,211,238,.55), inset 0 0 22px rgba(34,211,238,.25); }
   .cinta { position: absolute; left: 0; right: 0; top: 0; will-change: transform; }
-  .item { height: var(--alto); display: grid; grid-template-columns: 150px 1fr 130px; align-items: center;
+  .item { height: var(--alto); display: grid; grid-template-columns: 150px 1fr; align-items: center;
           padding: 0 34px; gap: 14px; font-size: 22px; border-bottom: 1px solid rgba(42,31,77,.6); }
   .item .chance { font: 800 18px Orbitron, sans-serif; color: var(--celeste); }
   .item .quien { font-weight: 800; }
   .item .quien em { font-style: normal; color: var(--violeta2); font-family: Orbitron, sans-serif; margin-right: 12px; }
-  .item .tel { text-align: right; color: var(--tenue); font-family: ui-monospace, monospace; }
 
   .calculo { font: 13px/1.7 ui-monospace, monospace; color: var(--tenue); word-break: break-all; margin-top: 14px; }
   .calculo b { color: var(--texto); }
@@ -178,7 +177,7 @@
     .numeros input { width: 100%; font-size: 15px; padding: 10px 2px; letter-spacing: .02em; border-radius: 10px; }
     button.sortear { font-size: 18px; padding: 14px 34px; }
     :root { --alto: 64px; }
-    .item { grid-template-columns: 88px 1fr auto; padding: 0 14px; gap: 8px; font-size: 15px; }
+    .item { grid-template-columns: 88px 1fr; padding: 0 14px; gap: 8px; font-size: 15px; }
     .item .chance { font-size: 11px; white-space: nowrap; }
     .item .quien em { margin-right: 6px; }
     .item .quien { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -258,7 +257,7 @@
     <details id="detalleTabla">
       <summary>VER TODOS LOS PARTICIPANTES Y SUS CHANCES</summary>
       <table>
-        <thead><tr><th>N.º</th><th>Nombre</th><th>Teléfono</th><th>Chances</th><th>Números de chance</th></tr></thead>
+        <thead><tr><th>N.º</th><th>Nombre</th><th>Chances</th><th>Números de chance</th></tr></thead>
         <tbody id="tabla"></tbody>
       </table>
     </details>
@@ -311,11 +310,11 @@ async function sha256hex(datos) {
 function parsearCSV(texto) {
   const lineas = texto.replace(/\r/g, "").split("\n").filter((l) => l.trim());
   const cab = (lineas.shift() || "").split(",").map((c) => c.trim());
-  if (cab.join(",") !== "desde,hasta,participante,nombre,telefono") throw new Error("La lista no tiene el formato esperado.");
+  if (cab.join(",") !== "desde,hasta,participante,nombre") throw new Error("La lista no tiene el formato esperado.");
   const tramos = lineas.map((l, i) => {
     const v = l.split(",");
     const o = {}; cab.forEach((c, j) => (o[c] = (v[j] || "").trim()));
-    const t = { desde: Number(o.desde), hasta: Number(o.hasta), participante: Number(o.participante), nombre: o.nombre, telefono: o.telefono };
+    const t = { desde: Number(o.desde), hasta: Number(o.hasta), participante: Number(o.participante), nombre: o.nombre };
     if (![t.desde, t.hasta, t.participante].every((n) => Number.isInteger(n) && n >= 1) || t.hasta < t.desde)
       throw new Error(`Fila ${i + 2} de la lista con datos inválidos.`);
     return t;
@@ -328,7 +327,7 @@ function parsearCSV(texto) {
   const porPersona = new Map();
   for (const t of tramos) {
     if (!porPersona.has(t.participante))
-      porPersona.set(t.participante, { participante: t.participante, nombre: t.nombre, telefono: t.telefono, chances: 0, tramos: [] });
+      porPersona.set(t.participante, { participante: t.participante, nombre: t.nombre, chances: 0, tramos: [] });
     const p = porPersona.get(t.participante);
     p.chances += t.hasta - t.desde + 1; p.tramos.push(t);
   }
@@ -350,7 +349,7 @@ async function usarLista(bytes, nombreArchivo, oficial) {
   $("hashLista").textContent = huella;
   verificarHuella(huella, oficial);
   $("tabla").innerHTML = filas.map((f) =>
-    `<tr data-p="${f.participante}"><td>#${f.participante}</td><td>${esc(f.nombre)}</td><td>${esc(f.telefono)}</td>` +
+    `<tr data-p="${f.participante}"><td>#${f.participante}</td><td>${esc(f.nombre)}</td>` +
     `<td>${f.chances}</td><td>${textoTramos(f)}</td></tr>`).join("");
   revisarBoton();
 }
@@ -427,7 +426,7 @@ async function calcularGanador() {
 // ===== Animación de la ruleta =====
 function itemHTML(p, chance) {
   return `<div class="item"><span class="chance">CHANCE ${chance}</span>` +
-         `<span class="quien"><em>#${p.participante}</em>${esc(p.nombre)}</span><span class="tel">${esc(p.telefono)}</span></div>`;
+         `<span class="quien"><em>#${p.participante}</em>${esc(p.nombre)}</span></div>`;
 }
 function chanceAlAzar() { // solo decorativo: lo que pasa por la ruleta antes de frenar
   const c = 1 + Math.floor(Math.random() * totalChances);
@@ -532,7 +531,7 @@ $("botonSortear").addEventListener("click", async () => {
   document.querySelectorAll("#tabla tr").forEach((tr) => tr.classList.toggle("gana", +tr.dataset.p === r.ganador.participante));
   $("gNum").textContent = `PARTICIPANTE #${r.ganador.participante} · CHANCE ${r.chance}`;
   $("gNom").textContent = r.ganador.nombre;
-  $("gDet").textContent = `Teléfono terminado en ${r.ganador.telefono.replace(/\*/g, "")} · ${r.ganador.chances} ${r.ganador.chances === 1 ? "chance" : "chances"}`;
+  $("gDet").textContent = `${r.ganador.chances} ${r.ganador.chances === 1 ? "chance" : "chances"}`;
   $("ganador").classList.add("visible");
   lanzarFiesta(); setTimeout(lanzarFiesta, 1600);
 });

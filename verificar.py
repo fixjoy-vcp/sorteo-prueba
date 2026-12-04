@@ -18,7 +18,7 @@ def leer_lista(ruta):
     """Un renglón por tramo de números de chance. Cada número tiene un dueño fijo."""
     with ruta.open(newline="", encoding="utf-8") as f:
         tramos = [{"desde": int(r["desde"]), "hasta": int(r["hasta"]), "participante": int(r["participante"]),
-                   "nombre": r["nombre"], "telefono": r["telefono"]} for r in csv.DictReader(f)]
+                   "nombre": r["nombre"]} for r in csv.DictReader(f)]
     tramos.sort(key=lambda t: t["desde"])
     esperado = 1
     for t in tramos:
@@ -46,7 +46,7 @@ def main():
     print(f"SHA-256 semilla:     {huella}")
     print(f"Chances totales:     {total}")
     print(f"Chance ganadora:     {chance}   (SHA-256 % {total} + 1)")
-    print(f"GANADOR: participante #{ganador['participante']}  {ganador['nombre']}  {ganador['telefono']}"
+    print(f"GANADOR: participante #{ganador['participante']}  {ganador['nombre']}"
           f"  (tramo de chances {ganador['desde']} a {ganador['hasta']})")
 
 
