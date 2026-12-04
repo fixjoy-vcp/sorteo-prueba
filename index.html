@@ -217,10 +217,7 @@
     <div class="datos">
       <div class="dato"><small>Participantes</small><span id="nParticipantes">—</span></div>
       <div class="dato"><small>Chances totales</small><span id="nChances">—</span></div>
-      <div class="dato"><small>Archivo</small><span id="archivo" style="font-size:15px">—</span></div>
     </div>
-    <div class="hash">SHA-256 de la lista pública: <span id="hashLista">—</span></div>
-    <div class="verificacion" id="verificacion"></div>
     <div class="cargar" id="cargarManual" hidden>
       No se pudo leer la lista automáticamente. Elegila a mano:
       <input type="file" id="archivoLista" accept=".csv,text/csv">
@@ -264,6 +261,13 @@
         <tbody id="tabla"></tbody>
       </table>
     </details>
+  </section>
+
+  <section class="panel">
+    <h2>VERIFICACIÓN</h2>
+    <p class="nota-lista">Esta es la huella digital (SHA-256) de la lista publicada. Si alguien cambiara aunque sea una letra de la lista, la huella sería otra. La del cierre queda registrada antes del sorteo, así cualquiera puede comprobar que la lista no se tocó.</p>
+    <div class="hash">Huella de la lista: <span id="hashLista">—</span></div>
+    <div class="verificacion" id="verificacion"></div>
   </section>
 
   <footer>
@@ -330,7 +334,6 @@ async function usarLista(bytes, nombreArchivo, oficial) {
   participantes = filas; totalChances = total;
   $("nParticipantes").textContent = filas.length;
   $("nChances").textContent = total;
-  $("archivo").textContent = nombreArchivo;
   const huella = await sha256hex(bytes);
   $("hashLista").textContent = huella;
   verificarHuella(huella, oficial);
