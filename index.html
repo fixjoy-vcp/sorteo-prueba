@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorteo FixJoy · DualSense GTA VI</title>
+<link rel="icon" href="img/premio.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fondo: #07060f; --panel: #110d22; --borde: #2a1f4d;
+    --violeta: #a855f7; --violeta2: #c084fc; --celeste: #22d3ee;
+    --texto: #ece9ff; --tenue: #9b93c4; --alto: 84px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh; color: var(--texto); font-family: Inter, system-ui, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, #3b1470 0%, transparent 60%),
+      radial-gradient(900px 500px at 110% 20%, #0e3a52 0%, transparent 55%),
+      var(--fondo);
+    overflow-x: hidden;
+  }
+  body::before { /* marca de agua */
+    content: "FIXJOY FIXJOY FIXJOY FIXJOY"; position: fixed; inset: 40% -20% auto -20%;
+    transform: rotate(-18deg); font: 900 14vw Orbitron, sans-serif; letter-spacing: .08em;
+    color: rgba(168, 85, 247, .035); white-space: nowrap; pointer-events: none; z-index: 0;
+  }
+  main { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; padding: 28px 20px 60px; }
+
+  header { display: flex; justify-content: center; }
+  .nombre { height: 110px; }
+  .hero { display: grid; grid-template-columns: 340px 1fr; gap: 34px; align-items: center; margin-top: 18px; }
+  .marco-foto { position: relative; border-radius: 24px; padding: 3px;
+                background: linear-gradient(135deg, var(--violeta), #7c3aed 45%, var(--celeste));
+                box-shadow: 0 0 34px rgba(168,85,247,.6), 0 0 90px rgba(34,211,238,.25); }
+  .marco-foto img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 21px; }
+  .etiqueta { position: absolute; top: 14px; left: -10px; padding: 7px 16px; border-radius: 10px;
+              font: 900 15px Orbitron, sans-serif; letter-spacing: .14em; color: #fff;
+              background: linear-gradient(90deg, var(--violeta), #7c3aed); box-shadow: 0 0 18px rgba(168,85,247,.8); }
+  .hero .sub { text-align: left; margin: 16px 0 0; }
+  @media (max-width: 780px) {
+    .hero { grid-template-columns: 1fr; justify-items: center; }
+    .marco-foto { width: min(340px, 90vw); }
+    .hero h1, .hero .sub { text-align: center; }
+  }
+  h1 { font: 800 clamp(24px, 3.6vw, 40px)/1.15 Orbitron, sans-serif; margin: 0;
+       letter-spacing: .04em; text-shadow: 0 0 18px rgba(168,85,247,.7); }
+  h1 b { color: var(--celeste); text-shadow: 0 0 18px rgba(34,211,238,.6); }
+  .sub { color: var(--tenue); font-size: 17px; }
+  .tmr { display: flex; align-items: center; gap: 22px; margin: 22px 0 0; padding: 18px 22px;
+         border-radius: 20px; border: 2px solid var(--celeste);
+         background: linear-gradient(135deg, rgba(34,211,238,.16), rgba(168,85,247,.16));
+         box-shadow: 0 0 28px rgba(34,211,238,.45), inset 0 0 30px rgba(34,211,238,.12); animation: brillo 2.4s ease-in-out infinite; }
+  .tmr-icono { flex: none; width: 96px; height: 96px; display: grid; place-items: center; border-radius: 18px;
+               font: 900 28px Orbitron, sans-serif; color: #06121a; letter-spacing: .04em;
+               background: linear-gradient(135deg, #e2e8f0, #94a3b8 45%, #f8fafc 60%, #64748b);
+               box-shadow: 0 0 22px rgba(226,232,240,.5); }
+  .tmr-titulo { font: 900 clamp(22px, 3.2vw, 34px) Orbitron, sans-serif; letter-spacing: .05em;
+                background: linear-gradient(90deg, #f8fafc, #cbd5e1, var(--celeste)); -webkit-background-clip: text;
+                background-clip: text; color: transparent; }
+  .tmr-texto { color: var(--texto); font-size: 17px; margin-top: 4px; }
+  @keyframes brillo { 50% { box-shadow: 0 0 46px rgba(34,211,238,.75), inset 0 0 36px rgba(34,211,238,.2); } }
+
+  .panel { background: linear-gradient(180deg, rgba(17,13,34,.92), rgba(12,9,26,.92));
+           border: 1px solid var(--borde); border-radius: 18px; padding: 20px 22px; margin: 18px 0;
+           box-shadow: 0 0 0 1px rgba(168,85,247,.08) inset, 0 10px 40px rgba(0,0,0,.4); }
+  .panel h2 { font: 700 15px Orbitron, sans-serif; letter-spacing: .12em; color: var(--violeta2); margin: 0 0 14px; }
+  .nota-lista { color: var(--tenue); font-size: 14px; margin: -4px 0 14px; }
+  .nota-lista b { color: var(--texto); }
+  .datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+  .dato { background: rgba(255,255,255,.03); border: 1px solid var(--borde); border-radius: 12px; padding: 12px 14px; }
+  .dato small { display: block; color: var(--tenue); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+  .dato span { font: 800 24px Orbitron, sans-serif; }
+  .hash { font: 12px ui-monospace, monospace; color: var(--tenue); word-break: break-all; margin-top: 12px; }
+
+  .ayuda { text-align: center; color: var(--tenue); margin: -4px auto 14px; max-width: 640px; font-size: 15px; line-height: 1.5; }
+  .ayuda b { color: var(--texto); }
+  .ronda { display: flex; justify-content: center; align-items: center; gap: 10px; margin: -4px 0 16px; color: var(--tenue); font-size: 14px; }
+  .ronda select { background: #0b0918; color: var(--texto); border: 1px solid var(--borde); border-radius: 10px; padding: 6px 10px; font: 600 14px Inter, sans-serif; }
+  .numeros { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .numeros label { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--tenue); font-size: 12px; }
+  .numeros input {
+    width: 150px; padding: 12px 6px; text-align: center; font: 800 30px Orbitron, sans-serif; color: var(--texto);
+    background: #0b0918; border: 2px solid var(--borde); border-radius: 12px; outline: none; letter-spacing: .1em;
+  }
+  .numeros input:focus { border-color: var(--celeste); box-shadow: 0 0 16px rgba(34,211,238,.4); }
+  .acciones { display: flex; justify-content: center; margin-top: 18px; }
+  button.sortear {
+    font: 900 22px Orbitron, sans-serif; letter-spacing: .14em; color: #fff; cursor: pointer;
+    padding: 16px 46px; border: none; border-radius: 999px;
+    background: linear-gradient(90deg, var(--violeta), #7c3aed 50%, var(--celeste));
+    box-shadow: 0 0 24px rgba(168,85,247,.6), 0 0 60px rgba(34,211,238,.25);
+    transition: transform .15s, filter .15s;
+  }
+  button.sortear:hover:not(:disabled) { transform: scale(1.04); filter: brightness(1.15); }
+  button.sortear:disabled { opacity: .45; cursor: default; }
+  .error { color: #fb7185; text-align: center; min-height: 1.3em; margin: 10px 0 0; }
+
+  /* ruleta */
+  .escenario { display: none; }
+  .escenario.visible { display: block; }
+  .ruleta { position: relative; height: calc(var(--alto) * 5); overflow: hidden; border-radius: 18px;
+            border: 1px solid var(--borde); background: #0a0817;
+            -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+                    mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+  .marco { position: absolute; left: 10px; right: 10px; top: calc(var(--alto) * 2); height: var(--alto);
+           border: 2px solid var(--celeste); border-radius: 14px; z-index: 2; pointer-events: none;
+           box-shadow: 0 0 22px rgba(34,211,238,.55), inset 0 0 22px rgba(34,211,238,.25); }
+  .cinta { position: absolute; left: 0; right: 0; top: 0; will-change: transform; }
+  .item { height: var(--alto); display: grid; grid-template-columns: 150px 1fr 130px; align-items: center;
+          padding: 0 34px; gap: 14px; font-size: 22px; border-bottom: 1px solid rgba(42,31,77,.6); }
+  .item .chance { font: 800 18px Orbitron, sans-serif; color: var(--celeste); }
+  .item .quien { font-weight: 800; }
+  .item .quien em { font-style: normal; color: var(--violeta2); font-family: Orbitron, sans-serif; margin-right: 12px; }
+  .item .tel { text-align: right; color: var(--tenue); font-family: ui-monospace, monospace; }
+
+  .calculo { font: 13px/1.7 ui-monospace, monospace; color: var(--tenue); word-break: break-all; margin-top: 14px; }
+  .calculo b { color: var(--texto); }
+
+  /* ganador */
+  .ganador { position: fixed; inset: 0; z-index: 20; display: none; place-items: center; background: rgba(5,3,12,.82); }
+  .ganador.visible { display: grid; animation: aparecer .5s ease-out; }
+  .tarjeta { text-align: center; padding: 34px 50px 30px; border-radius: 26px; max-width: 92vw;
+             background: radial-gradient(circle at 50% 0%, #3b1470, #110d22 70%);
+             border: 2px solid var(--violeta); box-shadow: 0 0 50px rgba(168,85,247,.7), 0 0 140px rgba(34,211,238,.25);
+             animation: latir 1.8s ease-in-out infinite; }
+  .tarjeta img { width: 170px; height: 170px; object-fit: cover; border-radius: 20px; border: 3px solid var(--violeta);
+                 box-shadow: 0 0 40px rgba(168,85,247,.8);
+                 animation: girar 1s cubic-bezier(.2,.9,.3,1.4); }
+  .tarjeta .titulo { font: 900 clamp(34px, 6vw, 64px) Orbitron, sans-serif; letter-spacing: .1em; margin: 16px 0 6px;
+                     background: linear-gradient(90deg, #fff, var(--violeta2), var(--celeste)); -webkit-background-clip: text;
+                     background-clip: text; color: transparent; filter: drop-shadow(0 0 14px rgba(168,85,247,.6)); }
+  .tarjeta .num { font: 800 26px Orbitron, sans-serif; color: var(--celeste); }
+  .tarjeta .nom { font: 800 clamp(30px, 5vw, 50px) Inter, sans-serif; margin: 6px 0; }
+  .tarjeta .det { color: var(--tenue); font-size: 18px; }
+  .tarjeta .premio { margin-top: 16px; font-weight: 600; color: var(--violeta2); }
+  .tarjeta button { margin-top: 20px; background: none; border: 1px solid var(--borde); color: var(--tenue);
+                    border-radius: 999px; padding: 8px 20px; cursor: pointer; font: 600 14px Inter, sans-serif; }
+  @keyframes aparecer { from { opacity: 0; } }
+  @keyframes latir { 50% { box-shadow: 0 0 80px rgba(168,85,247,.95), 0 0 180px rgba(34,211,238,.35); } }
+  @keyframes girar { from { transform: rotate(-540deg) scale(.2); } }
+  canvas#fiesta { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 30; }
+
+  /* tabla */
+  details summary { cursor: pointer; font: 700 15px Orbitron, sans-serif; letter-spacing: .12em; color: var(--violeta2); }
+  table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 15px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--borde); text-align: left; }
+  th { color: var(--tenue); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+  tr.gana td { background: rgba(34,211,238,.12); color: #fff; font-weight: 800; }
+  .verificacion { margin-top: 8px; font-weight: 600; font-size: 14px; }
+  .verificacion.ok { color: #34d399; }
+  .verificacion.mal { color: #fb7185; }
+  .aviso-prueba { position: sticky; top: 0; z-index: 15; text-align: center; padding: 10px; margin: -28px -20px 18px;
+                  font: 800 15px Orbitron, sans-serif; letter-spacing: .1em; color: #1a1300;
+                  background: repeating-linear-gradient(45deg, #facc15 0 18px, #eab308 18px 36px); }
+  .cargar { margin-top: 12px; color: var(--tenue); font-size: 13px; }
+  footer { text-align: center; color: var(--tenue); font-size: 13px; margin-top: 30px; }
+  footer a { color: var(--violeta2); }
+  @media (max-width: 600px) {
+    main { padding: 20px 12px 50px; }
+    .aviso-prueba { margin: -20px -12px 14px; font-size: 12px; }
+    .nombre { height: 84px; }
+    .tmr { gap: 14px; padding: 14px 16px; }
+    .tmr-icono { width: 62px; height: 62px; font-size: 18px; border-radius: 14px; }
+    .tmr-titulo { font-size: 19px; }
+    .tmr-texto { font-size: 14px; }
+    .panel { padding: 16px 14px; }
+    .ronda { flex-wrap: wrap; }
+    .ronda select { max-width: 100%; }
+    .numeros { gap: 6px; flex-wrap: nowrap; }
+    .numeros label { flex: 1; min-width: 0; }
+    .numeros input { width: 100%; font-size: 15px; padding: 10px 2px; letter-spacing: .02em; border-radius: 10px; }
+    button.sortear { font-size: 18px; padding: 14px 34px; }
+    :root { --alto: 64px; }
+    .item { grid-template-columns: 88px 1fr auto; padding: 0 14px; gap: 8px; font-size: 15px; }
+    .item .chance { font-size: 11px; white-space: nowrap; }
+    .item .quien em { margin-right: 6px; }
+    .item .quien { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tarjeta { padding: 26px 18px 22px; }
+    .tarjeta img { width: 130px; height: 130px; }
+    table { font-size: 13px; }
+    th, td { padding: 6px 5px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="aviso-prueba" id="avisoPrueba" hidden>MODO PRUEBA · ESTA NO ES LA LISTA OFICIAL DEL SORTEO</div>
+  <header>
+    <img class="nombre" src="img/nombre.png" alt="Fixjoy.vcp — Tu joystick, en buenas manos">
+  </header>
+  <div class="hero">
+    <div class="marco-foto">
+      <img src="img/premio.jpg" alt="El premio: DualSense edición especial GTA VI Black">
+      <span class="etiqueta">PREMIO</span>
+    </div>
+    <div>
+  <h1>GRAN SORTEO <b>DUALSENSE GTA VI</b></h1>
+  <div class="tmr">
+    <div class="tmr-icono">TMR</div>
+    <div>
+      <div class="tmr-titulo">MODIFICADO CON STICKS K-SILVER TMR</div>
+      <div class="tmr-texto">Sensores magnéticos sin desgaste por contacto: adiós al drift.</div>
+    </div>
+  </div>
+  <p class="sub">Edición especial Black · envío gratis a todo el país</p>
+    </div>
+  </div>
+
+  <section class="panel">
+    <h2>LISTA DE PARTICIPANTES</h2>
+    <p class="nota-lista">La lista se actualiza a medida que cargamos las participaciones, así que puede que la tuya no aparezca al instante. Va a figurar dentro de las <b>24 horas</b>.</p>
+    <div class="datos">
+      <div class="dato"><small>Participantes</small><span id="nParticipantes">—</span></div>
+      <div class="dato"><small>Chances totales</small><span id="nChances">—</span></div>
+      <div class="dato"><small>Archivo</small><span id="archivo" style="font-size:15px">—</span></div>
+    </div>
+    <div class="hash">SHA-256 de la lista pública: <span id="hashLista">—</span></div>
+    <div class="verificacion" id="verificacion"></div>
+    <div class="cargar" id="cargarManual" hidden>
+      No se pudo leer la lista automáticamente. Elegila a mano:
+      <input type="file" id="archivoLista" accept=".csv,text/csv">
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>SEMILLA · QUINIELA DE CÓRDOBA · NOCTURNO DEL SÁBADO 19/12/2026</h2>
+    <p class="ayuda">La Quiniela saca 20 números de 4 cifras. Cargá los <b>primeros 5 de la fila CÓRDOBA</b>, uno en cada casilla, en orden. También podés pegarlos los 5 juntos en la primera.</p>
+    <div class="ronda">
+      <label for="ronda">Ronda</label>
+      <select id="ronda">
+        <option value="1">1 · posiciones 1.ª a 5.ª</option>
+        <option value="2">2 · posiciones 6.ª a 10.ª (nuevo sorteo)</option>
+        <option value="3">3 · posiciones 11.ª a 15.ª (nuevo sorteo)</option>
+        <option value="4">4 · posiciones 16.ª a 20.ª (nuevo sorteo)</option>
+      </select>
+    </div>
+    <div class="numeros" id="numeros">
+      <label>1.ª<input inputmode="numeric" maxlength="4" placeholder="0000"></label>
+      <label>2.ª<input inputmode="numeric" maxlength="4" placeholder="0000"></label>
+      <label>3.ª<input inputmode="numeric" maxlength="4" placeholder="0000"></label>
+      <label>4.ª<input inputmode="numeric" maxlength="4" placeholder="0000"></label>
+      <label>5.ª<input inputmode="numeric" maxlength="4" placeholder="0000"></label>
+    </div>
+    <div class="acciones"><button class="sortear" id="botonSortear" disabled>SORTEAR</button></div>
+    <p class="error" id="error"></p>
+  </section>
+
+  <section class="panel escenario" id="escenario">
+    <h2>ELIGIENDO GANADOR…</h2>
+    <div class="ruleta"><div class="marco"></div><div class="cinta" id="cinta"></div></div>
+    <div class="calculo" id="calculo"></div>
+  </section>
+
+  <section class="panel">
+    <details id="detalleTabla">
+      <summary>VER TODOS LOS PARTICIPANTES Y SUS CHANCES</summary>
+      <table>
+        <thead><tr><th>N.º</th><th>Nombre</th><th>Teléfono</th><th>Chances</th><th>Números de chance</th></tr></thead>
+        <tbody id="tabla"></tbody>
+      </table>
+    </details>
+  </section>
+
+  <footer>
+    Sorteo verificable: cualquiera puede repetir la cuenta con la lista pública y los números de la Quiniela.
+    <a href="bases.html">Bases y condiciones</a> · Método en el <a href="https://github.com/fixjoy-vcp/sorteo-prueba">repositorio</a>.
+    · Instagram <a href="https://www.instagram.com/fixjoy.vcp">@fixjoy.vcp</a>
+  </footer>
+</main>
+
+<div class="ganador" id="ganador">
+  <div class="tarjeta">
+    <img src="img/premio.jpg" alt="">
+    <div class="titulo">¡GANADOR!</div>
+    <div class="num" id="gNum"></div>
+    <div class="nom" id="gNom"></div>
+    <div class="det" id="gDet"></div>
+    <div class="premio">DualSense edición especial GTA VI Black · sticks K-Silver TMR</div>
+    <button id="cerrar">cerrar</button>
+  </div>
+</div>
+<canvas id="fiesta"></canvas>
+
+<script>
+// ===== Método del sorteo (igual que verificar.py) =====
+// semilla = los 5 números de la Quiniela con 4 cifras, unidos con "-"   (ej. 4821-0937-5512-7740-2068)
+// chance ganadora = (SHA-256 de la semilla, leído como número) % chances totales + 1
+// Las chances se reparten en orden de número de participante: el 1.º tiene de la 1 a la N, y así.
+
+const $ = (id) => document.getElementById(id);
+let participantes = [], totalChances = 0;
+
+async function sha256hex(datos) {
+  const buf = typeof datos === "string" ? new TextEncoder().encode(datos) : datos;
+  const h = await crypto.subtle.digest("SHA-256", buf);
+  return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function parsearCSV(texto) {
+  const lineas = texto.replace(/\r/g, "").split("\n").filter((l) => l.trim());
+  const cab = (lineas.shift() || "").split(",").map((c) => c.trim());
+  if (cab.join(",") !== "participante,nombre,telefono,chances") throw new Error("La lista no tiene el formato esperado.");
+  const vistos = new Set();
+  const filas = lineas.map((l, i) => {
+    const v = l.split(",");
+    const o = {}; cab.forEach((c, j) => (o[c] = (v[j] || "").trim()));
+    const f = { participante: Number(o.participante), nombre: o.nombre, telefono: o.telefono, chances: Number(o.chances) };
+    if (!Number.isInteger(f.participante) || f.participante < 1 || !Number.isInteger(f.chances) || f.chances < 1)
+      throw new Error(`Fila ${i + 2} de la lista con datos inválidos.`);
+    if (vistos.has(f.participante)) throw new Error(`Participante #${f.participante} repetido en la lista.`);
+    vistos.add(f.participante);
+    return f;
+  });
+  filas.sort((a, b) => a.participante - b.participante);
+  let desde = 1;
+  for (const f of filas) { f.desde = desde; f.hasta = desde + f.chances - 1; desde += f.chances; }
+  return { filas, total: desde - 1 };
+}
+
+async function usarLista(bytes, nombreArchivo, oficial) {
+  let filas, total;
+  try { ({ filas, total } = parsearCSV(new TextDecoder().decode(bytes))); }
+  catch (e) { $("error").textContent = e.message; return; }
+  $("avisoPrueba").hidden = false;
+  participantes = filas; totalChances = total;
+  $("nParticipantes").textContent = filas.length;
+  $("nChances").textContent = total;
+  $("archivo").textContent = nombreArchivo;
+  const huella = await sha256hex(bytes);
+  $("hashLista").textContent = huella;
+  verificarHuella(huella, oficial);
+  $("tabla").innerHTML = filas.map((f) =>
+    `<tr data-p="${f.participante}"><td>#${f.participante}</td><td>${esc(f.nombre)}</td><td>${esc(f.telefono)}</td>` +
+    `<td>${f.chances}</td><td>${f.desde === f.hasta ? f.desde : f.desde + " a " + f.hasta}</td></tr>`).join("");
+  revisarBoton();
+}
+
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+// Compara la lista cargada con la huella publicada en HUELLAS.txt antes del sorteo.
+async function verificarHuella(huella, oficial) {
+  const v = $("verificacion"); v.className = "verificacion"; v.textContent = "";
+  if (!oficial) return;
+  try {
+    const r = await fetch("HUELLAS.txt", { cache: "no-store" });
+    if (!r.ok) return;
+    const m = (await r.text()).match(/Lista pública:\s*([0-9a-f]{64})/);
+    if (!m) return;
+    const ok = m[1] === huella;
+    v.classList.add(ok ? "ok" : "mal");
+    v.textContent = ok ? "✔ Coincide con la huella publicada en HUELLAS.txt"
+                       : "✖ NO coincide con la huella publicada en HUELLAS.txt";
+  } catch {}
+}
+
+async function cargarLista() {
+  // Solo se aceptan la lista oficial o las listas de ejemplo del propio sitio (nunca una dirección externa).
+  const pedida = new URLSearchParams(location.search).get("lista");
+  const ruta = pedida && /^ejemplo\/[\w-]+\.csv$/.test(pedida) ? pedida : "participantes.csv";
+  try {
+    const r = await fetch(ruta, { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    await usarLista(new Uint8Array(await r.arrayBuffer()), ruta, ruta === "participantes.csv");
+  } catch {
+    $("cargarManual").hidden = false;
+  }
+}
+$("archivoLista").addEventListener("change", async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  await usarLista(new Uint8Array(await f.arrayBuffer()), f.name, false);
+});
+
+const entradas = [...document.querySelectorAll("#numeros input")];
+// Ronda: cambia solo los rótulos de las posiciones; la cuenta es la misma (ver bases, punto 9).
+$("ronda").addEventListener("change", () => {
+  const base = (Number($("ronda").value) - 1) * 5;
+  document.querySelectorAll("#numeros label").forEach((l, i) => (l.firstChild.textContent = `${base + i + 1}.ª`));
+  entradas.forEach((e) => (e.value = ""));
+  revisarBoton();
+});
+entradas.forEach((inp, i) => inp.addEventListener("input", () => {
+  inp.value = inp.value.replace(/\D/g, "").slice(0, 4);
+  if (inp.value.length === 4 && entradas[i + 1]) entradas[i + 1].focus();
+  revisarBoton();
+}));
+// Pegar "7855 2184 2189 2280 1804" (o separados por guiones, comas o renglones) en cualquier casilla los reparte.
+entradas.forEach((inp, i) => inp.addEventListener("paste", (e) => {
+  const nums = (e.clipboardData.getData("text").match(/\d{1,4}/g) || []);
+  if (nums.length < 2) return;
+  e.preventDefault();
+  nums.slice(0, entradas.length - i).forEach((n, k) => (entradas[i + k].value = n));
+  revisarBoton();
+}));
+function revisarBoton() {
+  $("botonSortear").disabled = !(totalChances > 0 && entradas.every((e) => e.value.length > 0));
+}
+
+async function calcularGanador() {
+  const semilla = entradas.map((e) => e.value.padStart(4, "0")).join("-");
+  const huella = await sha256hex(semilla);
+  const chance = Number(BigInt("0x" + huella) % BigInt(totalChances)) + 1;
+  const ganador = participantes.find((p) => p.desde <= chance && chance <= p.hasta);
+  return { semilla, huella, chance, ganador };
+}
+
+// ===== Animación de la ruleta =====
+function itemHTML(p, chance) {
+  return `<div class="item"><span class="chance">CHANCE ${chance}</span>` +
+         `<span class="quien"><em>#${p.participante}</em>${esc(p.nombre)}</span><span class="tel">${esc(p.telefono)}</span></div>`;
+}
+function chanceAlAzar() { // solo decorativo: lo que pasa por la ruleta antes de frenar
+  const c = 1 + Math.floor(Math.random() * totalChances);
+  return { c, p: participantes.find((p) => p.desde <= c && c <= p.hasta) };
+}
+
+let audio;
+function tic(frecuencia = 900) {
+  try {
+    audio = audio || new AudioContext();
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.frequency.value = frecuencia; o.type = "square";
+    g.gain.setValueAtTime(0.05, audio.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.05);
+    o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + 0.06);
+  } catch {}
+}
+
+function girar(resultado) {
+  return new Promise((listo) => {
+    const alto = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--alto"));
+    const vueltas = 70, items = [];
+    for (let i = 0; i < vueltas; i++) items.push(chanceAlAzar());
+    items.push({ c: resultado.chance, p: resultado.ganador });
+    for (let i = 0; i < 3; i++) items.push(chanceAlAzar());
+    const cinta = $("cinta");
+    cinta.innerHTML = items.map((x) => itemHTML(x.p, x.c)).join("");
+    const destino = (vueltas - 2) * alto; // el ganador queda en el marco del medio
+    const duracion = 9000, inicio = performance.now();
+    let ultimo = -1;
+    const facil = (t) => 1 - Math.pow(1 - t, 4);
+    (function cuadro(ahora) {
+      const t = Math.min(1, (ahora - inicio) / duracion);
+      const y = destino * facil(t);
+      cinta.style.transform = `translateY(${-y}px)`;
+      const indice = Math.floor(y / alto + 0.5);
+      if (indice !== ultimo) { ultimo = indice; tic(700 + Math.random() * 400); }
+      if (t < 1) requestAnimationFrame(cuadro); else listo();
+    })(inicio);
+  });
+}
+
+// ===== Fiesta: papelitos y serpentinas =====
+const lienzo = $("fiesta"), ctx = lienzo.getContext("2d");
+let piezas = [], animando = false;
+const colores = ["#a855f7", "#c084fc", "#22d3ee", "#f472b6", "#facc15", "#ffffff", "#34d399"];
+function lanzarFiesta() {
+  lienzo.width = innerWidth * devicePixelRatio; lienzo.height = innerHeight * devicePixelRatio;
+  ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+  const nueva = (desdeArriba) => ({
+    x: desdeArriba ? Math.random() * innerWidth : innerWidth / 2 + (Math.random() - .5) * 200,
+    y: desdeArriba ? -20 - Math.random() * innerHeight : innerHeight * .45,
+    vx: desdeArriba ? (Math.random() - .5) * 2 : (Math.random() - .5) * 16,
+    vy: desdeArriba ? 2 + Math.random() * 3 : -8 - Math.random() * 10,
+    rot: Math.random() * 6.28, vr: (Math.random() - .5) * .3,
+    color: colores[Math.floor(Math.random() * colores.length)],
+    tipo: Math.random() < .22 ? "serpentina" : "papel",
+    w: 6 + Math.random() * 8, h: 10 + Math.random() * 10, fase: Math.random() * 6.28,
+  });
+  for (let i = 0; i < 260; i++) piezas.push(nueva(false));
+  for (let i = 0; i < 320; i++) piezas.push(nueva(true));
+  if (!animando) { animando = true; requestAnimationFrame(pasoFiesta); }
+}
+function pasoFiesta() {
+  ctx.clearRect(0, 0, innerWidth, innerHeight);
+  for (const p of piezas) {
+    p.vy = Math.min(p.vy + .18, 4.2); p.vx *= .985; p.fase += .08;
+    p.x += p.vx + Math.sin(p.fase) * .8; p.y += p.vy; p.rot += p.vr;
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+    if (p.tipo === "serpentina") {
+      ctx.strokeStyle = p.color; ctx.lineWidth = 3; ctx.lineCap = "round"; ctx.beginPath();
+      for (let k = 0; k <= 24; k++) { const yy = k * 2.2 - 26, xx = Math.sin(k * .55 + p.fase) * 6; k ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); }
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2 * Math.abs(Math.cos(p.fase)), p.w, p.h * Math.abs(Math.cos(p.fase)));
+    }
+    ctx.restore();
+  }
+  piezas = piezas.filter((p) => p.y < innerHeight + 60);
+  if (piezas.length) requestAnimationFrame(pasoFiesta);
+  else { animando = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+}
+
+// ===== Botón =====
+$("botonSortear").addEventListener("click", async () => {
+  $("error").textContent = "";
+  const r = await calcularGanador();
+  $("botonSortear").disabled = true;
+  entradas.forEach((e) => (e.disabled = true));
+  $("ronda").disabled = true;
+  $("escenario").classList.add("visible");
+  $("calculo").innerHTML = "";
+  $("escenario").scrollIntoView({ behavior: "smooth", block: "center" });
+  await new Promise((ok) => setTimeout(ok, 700));
+  await girar(r);
+  tic(1400); setTimeout(() => tic(1800), 120);
+  $("calculo").innerHTML =
+    `Semilla: <b>${r.semilla}</b><br>SHA-256: <b>${r.huella}</b><br>` +
+    `Chance ganadora = SHA-256 % ${totalChances} + 1 = <b>${r.chance}</b><br>` +
+    `Ganador: <b>participante #${r.ganador.participante}</b> (chances ${r.ganador.desde} a ${r.ganador.hasta})` +
+    ($("ronda").value !== "1" ? `<br>Ronda <b>${$("ronda").value}</b> (nuevo sorteo según el punto 9 de las bases)` : "");
+  document.querySelectorAll("#tabla tr").forEach((tr) => tr.classList.toggle("gana", +tr.dataset.p === r.ganador.participante));
+  $("gNum").textContent = `PARTICIPANTE #${r.ganador.participante} · CHANCE ${r.chance}`;
+  $("gNom").textContent = r.ganador.nombre;
+  $("gDet").textContent = `Teléfono terminado en ${r.ganador.telefono.replace(/\*/g, "")} · ${r.ganador.chances} ${r.ganador.chances === 1 ? "chance" : "chances"}`;
+  $("ganador").classList.add("visible");
+  lanzarFiesta(); setTimeout(lanzarFiesta, 1600);
+});
+$("cerrar").addEventListener("click", () => {
+  $("ganador").classList.remove("visible");
+  entradas.forEach((e) => (e.disabled = false));
+  $("ronda").disabled = false;
+  revisarBoton();
+});
+
+cargarLista();
+</script>
+</body>
+</html>
