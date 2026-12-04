@@ -350,7 +350,7 @@ async function verificarHuella(huella, oficial) {
   const v = $("verificacion"); v.className = "verificacion"; v.textContent = "";
   if (!oficial) return;
   try {
-    const r = await fetch("HUELLAS.txt", { cache: "no-store" });
+    const r = await fetch(`HUELLAS.txt?v=${Date.now()}`, { cache: "no-store" });
     if (!r.ok) return;
     const m = (await r.text()).match(/Lista pública:\s*([0-9a-f]{64})/);
     if (!m) return;
@@ -366,7 +366,8 @@ async function cargarLista() {
   const pedida = new URLSearchParams(location.search).get("lista");
   const ruta = pedida && /^ejemplo\/[\w-]+\.csv$/.test(pedida) ? pedida : "participantes.csv";
   try {
-    const r = await fetch(ruta, { cache: "no-store" });
+    // "?v=" evita la copia en caché de GitHub Pages (hasta 10 minutos) y trae siempre la última lista.
+    const r = await fetch(`${ruta}?v=${Date.now()}`, { cache: "no-store" });
     if (!r.ok) throw new Error(r.status);
     await usarLista(new Uint8Array(await r.arrayBuffer()), ruta, ruta === "participantes.csv");
   } catch {
