@@ -1,0 +1,8 @@
+Huellas SHA-256 de las listas del sorteo FixJoy
+(se publican antes del sorteo; ver README, sección Verificación)
+
+Lista completa (privada):  24a9a72341658e9bf69e4ed7f53ceb15091cd08945c73a61c85c9da176450ede
+Lista pública:             b03bcb2a63b7bf271c6f7c15f597aa88aa6ee3274f4f4bf0844b3f3ef48ce9be
+
+Participantes: 1
+Chances totales: 2
